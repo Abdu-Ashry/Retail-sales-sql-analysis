@@ -60,7 +60,7 @@ CREATE TABLE gold.fact_sales (
 GO
 
 -- Update this folder path to match where you cloned the repo's data/ folder
-DECLARE @DataFolder NVARCHAR(400) = N'C:\Users\abdua\OneDrive\Desktop\sql-ultimate-course-main\sql-eda-portfolio-project\data\';
+DECLARE @DataFolder NVARCHAR(400) = N'C:\path\to\Retail-sales-sql-analysis\data\';
 DECLARE @Sql NVARCHAR(MAX);
 
 TRUNCATE TABLE gold.dim_customers;

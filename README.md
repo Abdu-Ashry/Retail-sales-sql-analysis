@@ -15,23 +15,23 @@ This project explores retail sales, customers, and products in **Microsoft SQL S
 - **Scale (`02`):** `$29,356,250` in total sales across `27,659` distinct orders (`60,423` units), `18,484` customers, and `295` products (`2010-12-29` to `2014-01-28`).
 - **Revenue Mix (`05`):** Bikes account for **96.46%** (`$28,316,272`) of revenue. Accessories (`2.39%`) and Clothing (`1.16%`) make up the rest. Components have `0` sales.
 - **Profitability (`07`):** 12 of 17 active subcategories have >60% gross margin (Socks is highest at `66.67%`, but only `$3,408` profit). Bikes have lower margins (`36.51%–43.75%`) but generate the most profit dollars (`Road Bikes`: `$5,300,363`; `Mountain Bikes`: `$4,354,332`).
-- **Shipping SLA (`08`):** Every valid order ships in **7.00 days** with **0 late shipments** (100% on-time).
-- **Cohort Retention (`09`):** Early cohorts (`2010–2012`) have `88.22%–92.86%` repeat-purchase rates. The `2013` cohort (`12,521` new customers) has a `15.45%` repeat rate because the dataset ends on `2014-01-28`.
+- **Shipping SLA (`08`):** Every valid order ships in 7 days with 0 late orders. The dates look rule-generated, so this is not evidence of real performance.
+- **Cohort Retention (`09`):** 90-day repeat rates: 0% (2011), 1.46% (2012), 8.27% (2013). Lifetime rates (88-93% for 2010-2012) cover longer periods and are not comparable. The 2010 cohort has only 14 customers.
 
 ## What I Got Wrong First
-In my first version of the cohort retention query (`09`), I compared the `2013` repeat rate (`15.45%`) directly against `2010–2012` (`88%–93%`) and assumed retention collapsed in 2013. In reality, the dataset ends on `2014-01-28`, so `2013` customers had much less time to place a second order. Calling out that time-window bias is essential before presenting cohort numbers to stakeholders.
+I compared lifetime repeat rates and thought older customers were more loyal. Over the same 90-day window, the 2013 cohort repeated more than the 2011 and 2012 cohorts.
 
 ## Repository Structure
 ```text
-sql-eda-portfolio-project/
+Retail-sales-sql-analysis/
 ├── README.md
 ├── .gitignore
+├── .gitattributes
 ├── data/
 │   ├── gold.dim_customers.csv
 │   ├── gold.dim_products.csv
 │   ├── gold.fact_sales.csv
 │   └── LICENSE
-├── docs/
 └── scripts/
     ├── 00_setup_database.sql
     ├── 01_data_quality_and_grain_validation.sql
