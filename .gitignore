@@ -3,8 +3,6 @@
 *.mdf
 *.ldf
 *.ndf
-*.csv
-*.xlsx
 
 # OS & Editor files
 .DS_Store
