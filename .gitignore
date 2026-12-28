@@ -1,0 +1,15 @@
+# SQL Server / Database files
+*.bak
+*.mdf
+*.ldf
+*.ndf
+*.csv
+*.xlsx
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.suo
+*.user
