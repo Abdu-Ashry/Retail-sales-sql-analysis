@@ -4,7 +4,7 @@ Stage 6: Enhanced Reporting Views
 ===============================================================================
 Database: DataWarehouseAnalytics
 Purpose:
-    - Create reusable, bug-free reporting views:
+    - Create reusable reporting views:
         1. gold.report_customers
         2. gold.report_products
     - Anchor age and recency to dataset snapshot date ('2014-01-28').
@@ -66,6 +66,7 @@ SELECT
         ELSE DATEDIFF(YEAR, c.birthdate, '2014-01-28')
     END AS age,
     CASE
+        WHEN c.birthdate IS NULL THEN 'Unknown'
         WHEN (
             CASE
                 WHEN MONTH(c.birthdate) > 1 OR (MONTH(c.birthdate) = 1 AND DAY(c.birthdate) > 28)

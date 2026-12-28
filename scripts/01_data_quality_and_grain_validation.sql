@@ -187,7 +187,23 @@ SELECT
     'Marital Status' AS measure,
     COUNT(*) AS [Nr. nulls]
 FROM gold.dim_customers
-WHERE marital_status IS NULL;
+WHERE marital_status IS NULL
+
+UNION ALL
+
+SELECT
+    'Birthdate' AS measure,
+    COUNT(*) AS [Nr. nulls]
+FROM gold.dim_customers
+WHERE birthdate IS NULL
+
+UNION ALL
+
+SELECT
+    'Product Cost' AS measure,
+    COUNT(*) AS [Nr. nulls]
+FROM gold.dim_products
+WHERE cost IS NULL;
 
 SELECT
     'Sales Amount' AS measure,

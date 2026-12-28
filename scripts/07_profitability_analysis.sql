@@ -41,7 +41,7 @@ Key Findings:
   while Bikes average ~36-44% margin and Jerseys/Caps trail at ~22-23%.
 - Despite lower margin %, Bikes drive the vast majority of actual profit dollars
   (Road Bikes: ~$5.30M, Mountain Bikes: ~$4.35M, Touring Bikes: ~$1.45M), whereas
-  Socks (highest margin at 66.55%) generates ~$3.4K in gross profit.
+  Socks (highest margin at 66.67%) generates ~$3.4K in gross profit.
 - 20 subcategories (primarily Components and NULL-category items) have 0 sales,
   resulting in 0 revenue, 0 cost, 0 profit, and NULL margin %.
 */

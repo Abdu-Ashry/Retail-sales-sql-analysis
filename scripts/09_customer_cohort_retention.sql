@@ -13,21 +13,38 @@ Purpose:
 USE DataWarehouseAnalytics;
 GO
 
-WITH CustomerOrders AS (
+WITH ValidSales AS (
+    SELECT
+        customer_key,
+        order_number,
+        order_date,
+        MIN(order_date) OVER (PARTITION BY customer_key) AS FirstPurchaseDate,
+        MAX(order_date) OVER () AS SnapshotDate
+    FROM gold.fact_sales
+    WHERE order_date IS NOT NULL
+),
+CustomerOrders AS (
     SELECT
         customer_key,
         COUNT(DISTINCT order_number) AS TotalOrders,
-        MIN(order_date) AS FirstPurchaseDate
-    FROM gold.fact_sales
-    WHERE order_date IS NOT NULL
+        COUNT(DISTINCT CASE
+            WHEN DATEDIFF(DAY, FirstPurchaseDate, order_date) <= 90 THEN order_number
+        END) AS OrdersIn90Days,
+        FirstPurchaseDate,
+        CASE WHEN DATEDIFF(DAY, FirstPurchaseDate, SnapshotDate) >= 90 THEN 1 ELSE 0 END AS Has90Days
+    FROM ValidSales
     GROUP BY
-        customer_key
+        customer_key,
+        FirstPurchaseDate,
+        SnapshotDate
 ),
 CustomerCohorts AS (
     SELECT
         YEAR(FirstPurchaseDate) AS CohortYear,
         customer_key,
         TotalOrders,
+        OrdersIn90Days,
+        Has90Days,
         CASE
             WHEN TotalOrders = 1 THEN 'One-Time Buyer'
             WHEN TotalOrders >= 2 THEN 'Repeat Buyer'
@@ -43,7 +60,13 @@ SELECT
         SUM(CASE WHEN CustomerType = 'Repeat Buyer' THEN 1 ELSE 0 END) * 100.0
         / NULLIF(COUNT(customer_key), 0)
         AS DECIMAL(10, 2)
-    ) AS RepeatRatePct
+    ) AS RepeatRatePct,
+    SUM(Has90Days) AS EligibleCustomers90d,
+    CAST(
+        SUM(CASE WHEN Has90Days = 1 AND OrdersIn90Days >= 2 THEN 1 ELSE 0 END) * 100.0
+        / NULLIF(SUM(Has90Days), 0)
+        AS DECIMAL(10, 2)
+    ) AS RepeatRate90dPct
 FROM CustomerCohorts
 GROUP BY
     CohortYear
@@ -53,10 +76,8 @@ GO
 
 /*
 Key Findings:
-- Early acquisition cohorts (2010-2012) show strong repeat-purchase retention
-  (88.22% to 92.86%), indicating high long-term loyalty among earlier buyers.
-- 2013 saw a massive customer acquisition surge (12,521 new customers), but only
-  15.45% placed a repeat order before the dataset ends on 2014-01-28.
-- 2014 (partial year through Jan 28) shows 506 new customers with 1.38% repeat rate;
-  converting the large 2013-2014 one-time buyer base is the top retention opportunity.
+- 90-day repeat rate (customers with a full 90 days of follow-up):
+  2010: 0% (14), 2011: 0% (2,216), 2012: 1.46% (3,225), 2013: 8.27% (10,211).
+- Lifetime repeat rates (88-93% for 2010-2012) reflect longer observation
+  windows and should not be compared with newer cohorts.
 */
